@@ -1,0 +1,45 @@
+# --- Secrets: NEVER commit real keys ---
+.env
+.env.*
+!.env.example
+
+# --- Virtual environment ---
+.venv/
+venv/
+
+# --- Python cache / build ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# --- Tool caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Data files (keep the folder README, ignore the data itself) ---
+data/*
+!data/README.md
+*.parquet
+*.feather
+*.h5
+*.pkl
+*.joblib
+
+# --- Future GenAI / RAG artifacts ---
+chroma_db/
+.chroma/
+*.faiss
+models/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/

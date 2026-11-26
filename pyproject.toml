@@ -1,0 +1,56 @@
+[project]
+name = "python-ai-lab"
+version = "0.1.0"
+description = "Personal learning lab: core Python -> data -> ML -> GenAI, RAG and agents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Core
+    "ipykernel",
+    "jupyter",
+    "python-dotenv",
+    "rich",
+    "requests",
+    # Data
+    "numpy",
+    "pandas",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+# Not installed yet. Install later with:  uv sync --extra genai
+genai = [
+    "anthropic",
+    "openai",
+    "langchain",
+    "chromadb",
+    "tiktoken",
+    "sentence-transformers",
+]
+
+[dependency-groups]
+# Dev tools - uv installs this group automatically
+dev = [
+    "ruff",
+    "pytest",
+]
+
+# Makes the shared `utils` package importable from anywhere in the project
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["utils"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W = style, F = real bugs, I = import sorting, UP = modern syntax, B = common pitfalls
+select = ["E", "W", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
