@@ -31,6 +31,13 @@
     // --- Jupyter: run notebooks from the project root so `utils` imports work ---
     "jupyter.notebookFileRoot": "${workspaceFolder}",
 
+    // --- Git: Commit = save to GitHub in one step ---
+    "git.enableSmartCommit": true, // commit all changes, no manual staging
+    "git.smartCommitChanges": "all", // include new files too
+    "git.postCommitCommand": "push", // push to GitHub right after each commit
+    "git.autofetch": true, // check GitHub for changes in the background
+    "git.confirmSync": false, // don't ask "are you sure?" when syncing
+
     // --- Editor niceties ---
     "editor.rulers": [88],
     "files.trimTrailingWhitespace": true,
